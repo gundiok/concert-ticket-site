@@ -46,7 +46,7 @@ const CheckIn = () => {
       </Typography>
       {orderStatus === "VALID" && (
         <Form method="post">
-          <Button variant="contained" type="submit" color={color}>
+          <Button variant="contained" type="submit" color="success">
             Check in
           </Button>
         </Form>
