@@ -30,4 +30,4 @@ Needs a `.env` with your MongoDB URI, JWT secret and Stripe test key.
 - [x] Stripe checkout and order flow
 - [x] QR-code tickets
 - [x] Admin login (JWT) and sales overview
-- [ ] Door check-in by scanning QR codes
+- [x] Door check-in by scanning QR codes
