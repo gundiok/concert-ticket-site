@@ -6,6 +6,7 @@ import media1Image from "../assets/media/media1.jpg";
 import media2Image from "../assets/media/media2.jpg";
 import media3Image from "../assets/media/media3.jpg";
 import media4Image from "../assets/media/media4.jpg";
+import media5Image from "../assets/media/media5.jpg";
 
 const band = {
   name: "Kätälyst",
@@ -52,6 +53,7 @@ export const images = [
   { id: 2, src: media2Image, alt: "Kätälyst live photo 2" },
   { id: 3, src: media3Image, alt: "Kätälyst live photo 3" },
   { id: 4, src: media4Image, alt: "Kätälyst live photo 4" },
+  { id: 5, src: media5Image, alt: "Kätälyst live photo 5" },
 ];
 
 export default band;
