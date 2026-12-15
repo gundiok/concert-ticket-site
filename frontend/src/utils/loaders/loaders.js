@@ -59,3 +59,33 @@ export const adminStatsLoader = async () => {
   }
   return response.json();
 };
+
+export const checkInLoader = async ({ params }) => {
+  const orderNumber = params.orderNumber;
+  const token = localStorage.getItem("adminToken");
+  if (!token) {
+    return redirect(`/admin?redirectTo=/checkin/${orderNumber}`);
+  }
+
+  const response = await fetch(`/api/admin/checkin/${orderNumber}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (response.status === 401) {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("adminUser");
+    return redirect(`/admin?redirectTo=/checkin/${orderNumber}`);
+  }
+
+  if (!response.ok) {
+    const error = await response.json();
+    const errorMessage =
+      error.message ?? "Something went wrong, please scan again";
+
+    throw data({ message: errorMessage }, { status: response.status });
+  }
+
+  return response.json();
+};

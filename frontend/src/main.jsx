@@ -17,6 +17,7 @@ import "@fontsource/roboto/900.css";
 import Tickets from "./components/Tickets.jsx";
 import Events from "./components/Events.jsx";
 import {
+  checkInLoader,
   eventLoader,
   eventsLoader,
   homeLoader,
@@ -32,6 +33,8 @@ import Login from "./components/Login.jsx";
 import { loginAction } from "./utils/actions/loginAction.js";
 import AdminStats from "./components/AdminStats.jsx";
 import { adminStatsLoader } from "./utils/loaders/loaders.js";
+import CheckIn from "./components/CheckIn.jsx";
+import { checkInAction } from "./utils/actions/checkInaction.js";
 
 const router = createBrowserRouter([
   {
@@ -69,6 +72,13 @@ const router = createBrowserRouter([
     path: "/admin/stats",
     element: <AdminStats />,
     loader: adminStatsLoader,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/checkin/:orderNumber",
+    element: <CheckIn />,
+    loader: checkInLoader,
+    action: checkInAction,
     errorElement: <ErrorPage />,
   },
 ]);
