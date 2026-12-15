@@ -11,7 +11,12 @@ const getTokenFrom = (request) => {
 };
 
 const requireAuth = async (request, response, next) => {
-  const decodedToken = jwt.verify(getTokenFrom(request), config.JWT_SECRET);
+  const token = getTokenFrom(request);
+  if (!token) {
+    return response.status(401).json({ message: "missing token" });
+  }
+
+  const decodedToken = jwt.verify(token, config.JWT_SECRET);
   if (!decodedToken.id) {
     return response.status(401).json({ message: "invalid token" });
   }
@@ -22,6 +27,7 @@ const requireAuth = async (request, response, next) => {
       .status(401)
       .json({ message: "UserId missing or not valid" });
   }
+  request.user = user;
   next();
 };
 
