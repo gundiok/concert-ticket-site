@@ -25,9 +25,13 @@ const CheckIn = () => {
       <Typography sx={{ color, fontWeight: "bold" }} variant="h2">
         {orderStatus}
       </Typography>
-      <Typography>
-        Checked in At {formatTime(order.checkedIn)}, {formatDate(order.checkedIn)}
-      </Typography>
+
+      {order.checkedIn && (
+        <Typography>
+          Checked in at {formatTime(order.checkedIn)},{" "}
+          {formatDate(order.checkedIn)}
+        </Typography>
+      )}
 
       <Typography>{orderNumber}</Typography>
 

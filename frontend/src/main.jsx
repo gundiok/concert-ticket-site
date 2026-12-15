@@ -34,7 +34,7 @@ import { loginAction } from "./utils/actions/loginAction.js";
 import AdminStats from "./components/AdminStats.jsx";
 import { adminStatsLoader } from "./utils/loaders/loaders.js";
 import CheckIn from "./components/CheckIn.jsx";
-import { checkInAction } from "./utils/actions/checkInAction.js";
+import { checkInAction } from "./utils/actions/checkInaction.js";
 
 const router = createBrowserRouter([
   {
