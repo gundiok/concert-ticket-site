@@ -11,6 +11,8 @@ export const loginAction = async ({ request }) => {
     body: JSON.stringify({ username, password }),
   });
 
+  const redirectTo = new URL(request.url).searchParams.get("redirectTo");
+
   if (response.status === 401) {
     return response.json();
   }
@@ -23,5 +25,13 @@ export const loginAction = async ({ request }) => {
   const user = responseData.username;
   localStorage.setItem("adminToken", token);
   localStorage.setItem("adminUser", user);
-  return redirect("/admin/stats");
+  if (
+    redirectTo &&
+    redirectTo.startsWith("/") &&
+    !redirectTo.startsWith("//")
+  ) {
+    return redirect(redirectTo);
+  } else {
+    return redirect("/admin/stats");
+  }
 };
