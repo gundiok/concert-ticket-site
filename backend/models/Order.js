@@ -34,6 +34,10 @@ const orderSchema = new mongoose.Schema(
       },
     },
     totalPriceCents: { type: Number, required: true, min: 1 },
+    checkedIn: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true },
 );
