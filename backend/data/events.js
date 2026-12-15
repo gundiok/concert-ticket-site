@@ -7,10 +7,10 @@ const events = [
     venue: "Tavastia",
     description:
       "The opening night of KATALYST's Finland tour. An evening of loud guitars and big choruses.",
-    doorsOpenAt: "2026-11-14T19:00:00+02:00",
-    showStartsAt: "2026-11-14T20:00:00+02:00",
+    doorsOpenAt: "2027-01-14T19:00:00+02:00",
+    showStartsAt: "2027-01-14T20:00:00+02:00",
     priceCents: 2990,
-    ticketsAvailable: 100
+    ticketsAvailable: 100,
   },
   {
     title: "KATALYST Live in Tampere",
@@ -18,10 +18,10 @@ const events = [
     venue: "Pakkahuone",
     description:
       "KATALYST's second stop takes them to Tampere for a full live set.",
-    doorsOpenAt: "2026-11-21T19:00:00+02:00",
-    showStartsAt: "2026-11-21T20:00:00+02:00",
+    doorsOpenAt: "2027-02-21T19:00:00+02:00",
+    showStartsAt: "2027-02-21T20:00:00+02:00",
     priceCents: 2500,
-    ticketsAvailable: 150
+    ticketsAvailable: 150,
   },
   {
     title: "KATALYST Live in Turku",
@@ -29,10 +29,10 @@ const events = [
     venue: "Logomo",
     description:
       "The tour wraps up in Turku. Last chance to see them this winter.",
-    doorsOpenAt: "2026-12-05T19:00:00+02:00",
-    showStartsAt: "2026-12-05T20:00:00+02:00",
+    doorsOpenAt: "2027-05-23T19:00:00+02:00",
+    showStartsAt: "2027-05-23T20:00:00+02:00",
     priceCents: 2750,
-     ticketsAvailable: 80
+    ticketsAvailable: 80,
   },
 ];
 
