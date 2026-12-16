@@ -41,12 +41,12 @@ app.post(
         const updatedOrder = await Order.findByIdAndUpdate(
           orderId,
           { status: "paid" },
-          { new: true },
+          { returnDocument: "after" },
         );
 
         if (!updatedOrder) {
           console.log(
-            `Order cannot be found for ${orderId}, no updation necessary`,
+            `Order cannot be found for ${orderId}, no update necessary`,
           );
         } else {
           console.log(
@@ -71,10 +71,10 @@ mongoose.set("strictQuery", false);
 mongoose
   .connect(config.MONGODB_URI)
   .then(() => console.log("connected to MongoDB"))
-  .catch((error) => console.log("error connecting to MongoDB:", error.message));
+  .catch((error) => console.error("error connecting to MongoDB:", error.message));
 
 app.get("/api/events", async (req, res) => {
-  const events = await Event.find({}).sort({doorsOpenAt: 1});
+  const events = await Event.find({}).sort({ doorsOpenAt: 1 });
   res.json(events);
 });
 
@@ -126,8 +126,7 @@ app.post("/api/orders", async (req, res) => {
 
   try {
     await order.validate();
-  } catch (err) {
-    console.error("Validation failed:", err.errors);
+  } catch {
     return res.status(400).json({ message: "Invalid order" });
   }
 
@@ -174,4 +173,4 @@ app.get("/*splat", (req, res) => {
 
 app.use(errorHandler);
 
-module.exports = app
+module.exports = app;

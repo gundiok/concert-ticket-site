@@ -8,13 +8,13 @@ const createAdmin = async () => {
     const username = process.argv[2];
     const password = process.argv[3];
     if (!username || !password) {
-      console.log("Usage: node createAdmin.js <username> <password>");
+      console.error("Usage: node createAdmin.js <username> <password>");
 
       process.exit(1);
     }
 
     if (password.length < 12) {
-      console.log("The password is too short");
+      console.error("The password is too short");
       process.exit(1);
     }
     await mongoose.connect(config.MONGODB_URI);
@@ -27,10 +27,10 @@ const createAdmin = async () => {
       passwordHash,
     });
     const savedUser = await user.save();
-    console.log(savedUser);
+    console.log(`Admin "${savedUser.username}" created`);
     console.log("Admin user successfully created");
   } catch (error) {
-    console.log(error);
+    console.error(error);
     process.exitCode = 1;
   } finally {
     await mongoose.connection.close();
