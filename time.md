@@ -39,7 +39,12 @@ Hours are conservative estimates, partly logged during work and partly reconstru
 | 2026-12-14 | 0.5 | Fix stats crash on orders whose event was deleted |
 | 2026-12-14 | 1 | Test setup: split app from server, separate test database, cross-env test script, event route tests |
 | 2026-12-15 | 1.5 | Check-in tests with Supertest (admin login setup, paid, already used, unpaid, no token), explicit missing-token check in requireAuth |
+| 2026-12-15 | 1 | Deploy to Render: fixed a case-sensitive import that broke the Linux build, full live test in Stripe test mode with a phone QR scan, fixed check-in time showing for unchecked tickets |
+| 2026-12-16 | 0.5 | Order API tests with Supertest: invalid quantity, unknown event, no overselling (ticket count unchanged in the database) |
+| 2026-12-16 | 0.5 | Cleanup: removed debug and personal-data logs, .env.example, Mongoose returnDocument option, seed script prints database name only |
+| 2026-12-16 | 0.5 | README rewrite: features, how it works, key decisions, API table, testing, run locally, known limitations |
+| 2026-12-16 | 0.5 | Redesigned order confirmation page (event details, QR layout) and check-in page for phone use, README screenshots |
 
 
 
-**Total: 60 h**
+**Total: 63 h**
